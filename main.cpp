@@ -124,6 +124,13 @@ class $modify(PlayerObject) {
 
 class $modify(MyPauseLayer, PauseLayer) {
 
+	// run after Node IDs has created "right-button-menu"
+	static void onModify(auto& self) {
+		if (!self.setHookPriorityAfterPost("PauseLayer::customSetup", "geode.node-ids")) {
+			log::warn("could not set hook priority for PauseLayer::customSetup");
+		}
+	}
+
 	void onQuit(cocos2d::CCObject* sender) {
 		PauseLayer::onQuit(sender);
 		if (deafenedThisAttempt) {
@@ -169,7 +176,18 @@ class $modify(MyPauseLayer, PauseLayer) {
 
         //     }
         // );
-        menu->addChild(btn);
-        menu->updateLayout();
+        if (menu) {
+            menu->addChild(btn);
+            menu->updateLayout();
+        } else {
+            // fallback so a missing menu can never crash the game
+            log::warn("right-button-menu not found, using own menu");
+            auto ownMenu = CCMenu::create();
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
+            ownMenu->setPosition({winSize.width - 36.f, winSize.height / 2});
+            btn->setPosition({0.f, 0.f});
+            ownMenu->addChild(btn);
+            this->addChild(ownMenu, 10);
+        }
     }
 };
