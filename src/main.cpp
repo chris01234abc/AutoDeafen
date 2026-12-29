@@ -50,15 +50,14 @@ $on_mod(Loaded) {
             helpers::sendRefreshRequest();
         } else {
             DISCORD_ACCESS_TOKEN = Mod::get()->getSavedValue<std::string>("DISCORD_ACCESS_TOKEN");
-            log::info("loaded saved auth token {}", DISCORD_ACCESS_TOKEN);
             helpers::initIPC();
         }
     }
 };
 
 class $modify(PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-		if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+		if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
     	deafenedThisAttempt = false;
     	hasDied = false;

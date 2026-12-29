@@ -51,7 +51,6 @@ protected:
     void pasteClientId(CCObject*) {
 
         std::string paste = helpers::getClipboardText();
-        log::info("pasted client id {}", paste);
 
         CLIENT_ID = paste;
         Mod::get()->setSavedValue<std::string>("CLIENT_ID", CLIENT_ID);
@@ -62,7 +61,6 @@ protected:
     void pasteClientSecret(CCObject*) {
 
         std::string paste = helpers::getClipboardText();
-        log::info("pasted client secret {}", paste);
 
         CLIENT_SECRET = paste;
         Mod::get()->setSavedValue<std::string>("CLIENT_SECRET", CLIENT_SECRET);
@@ -152,7 +150,7 @@ namespace gui {
                 if (btn2) {
                     log::info("opening docs");
                     openPastingSetup();
-                    ShellExecuteA(nullptr, "open", "https://lynxdeer.xyz/autodeafen_setup.html", nullptr, nullptr, SW_SHOWNORMAL);
+                    ShellExecuteA(nullptr, "open", "https://lynxdeer.com/autodeafen_setup.html", nullptr, nullptr, SW_SHOWNORMAL);
                     log::info("opened docs");
                 }
             }
@@ -231,10 +229,9 @@ class ConfigLayer : public geode::Popup {
                 enabledButton->setClickable(true);
                 enabledButton->toggle(DEAFEN_ENABLED);
 
-                percentageInput = TextInput::create(100.f, "%");
+                percentageInput = TextInput::create(80.f, "%");
 
                 percentageInput->setCommonFilter(geode::CommonFilter::Float);
-                percentageInput->setWidth(80);
                 percentageInput->setPosition(enabledButton->getPosition() + ccp(0, -40));
                 percentageInput->setScale(0.85f);
                 percentageInput->setMaxCharCount(7);

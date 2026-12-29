@@ -56,10 +56,10 @@ namespace helpers {
 
 		webRequestDone = true;
 		if (!res.ok()) {
-			log::info("res not ok {} {}", res.code(), res.error());
+			log::info("res not ok {} {}", res.code(), res.errorMessage());
 			resDidntReturnOk = true;
 			responseCode = res.code();
-			responseError = res.error();
+			responseError = std::string(res.errorMessage());
 			return;
 		}
 		resDidntReturnOk = false;
@@ -74,8 +74,6 @@ namespace helpers {
 		Mod::get()->setSavedValue<std::string>("DISCORD_REFRESH_TOKEN", DISCORD_REFRESH_TOKEN);
 		Mod::get()->setSavedValue<long long>("TOKEN_EXPIRY", TOKEN_EXPIRY);
 
-		log::info("got access token: {}", DISCORD_ACCESS_TOKEN);
-		log::info("got refresh token: {}", DISCORD_REFRESH_TOKEN);
 		log::info("expires {}", TOKEN_EXPIRY);
 		initIPC();
 	};
@@ -88,7 +86,7 @@ namespace helpers {
 				   "client_id=" + CLIENT_ID +
 				   "&client_secret=" + CLIENT_SECRET +
 				   "&grant_type=refresh_token"
-				   "&code=" + DISCORD_REFRESH_TOKEN +
+				   "&refresh_token=" + DISCORD_REFRESH_TOKEN +
 				   "&redirect_uri=http://localhost:8000";
 
 		auto req = web::WebRequest();
